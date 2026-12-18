@@ -41,6 +41,14 @@ finchain-forge/
 
 ## Quick Start (100% Local & Free)
 
+Repository: https://github.com/saikrishnakasarla/FinChain
+
+```bash
+git clone https://github.com/saikrishnakasarla/FinChain.git && cd FinChain
+```
+
+> **Note on Generated Artifacts:** `backend/contract-config.json` and `ml-service/risk_model.joblib` (model artifact) are excluded from Git and automatically regenerated when running `deploy.js` / `start.sh` / `start.bat` and `python train_model.py`.
+
 ### Windows
 Double-click or run from `finchain-forge/`:
 ```bat

@@ -28,6 +28,7 @@ backend/finchain.db*
 
 # ML Artifacts
 ml-service/*.joblib
+ml-service/*.pkl
 
 # Logs & OS files
 *.log
