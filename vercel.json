@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "installCommand": "npm install && npm --prefix frontend install",
-  "buildCommand": "node scripts/ensure-data.js && npm --prefix frontend run build",
+  "installCommand": "node scripts/sync-github.js && npm install && npm --prefix frontend install",
+  "buildCommand": "npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
   "functions": {
     "api/index.js": {
