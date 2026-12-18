@@ -16,6 +16,7 @@ const adminRoutes = require("./routes/admin");
 
 const PORT = process.env.PORT || 5000;
 const app = express();
+app.set("trust proxy", 1);
 
 // Security headers (allow embedding PDFs from same/frontend origins)
 app.use(
@@ -27,7 +28,7 @@ app.use(
 
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+    origin: true,
     credentials: true,
   })
 );
@@ -66,15 +67,29 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-async function start() {
-  ensureKeyPair();
-  await initDatabase();
-  app.listen(PORT, () => {
-    console.log(`FinChain Forge Backend listening on http://localhost:${PORT}`);
-  });
+let initPromise = null;
+
+function ensureInitialized() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      ensureKeyPair();
+      await initDatabase();
+    })();
+  }
+  return initPromise;
 }
 
-start().catch((err) => {
-  console.error("Failed to start backend:", err);
-  process.exit(1);
-});
+if (require.main === module) {
+  ensureInitialized()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`FinChain Forge Backend listening on http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error("Failed to start backend:", err);
+      process.exit(1);
+    });
+}
+
+module.exports = { app, ensureInitialized };

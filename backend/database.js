@@ -5,7 +5,10 @@ const csv = require("csv-parser");
 const bcrypt = require("bcryptjs");
 const { ethers } = require("ethers");
 
-const DB_PATH = path.resolve(__dirname, "finchain.db");
+const os = require("os");
+const DB_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), "finchain.db")
+  : path.resolve(__dirname, "finchain.db");
 const DATA_DIR = path.resolve(__dirname, "../data");
 
 let db = null;
@@ -251,6 +254,29 @@ async function createTables() {
       role TEXT NOT NULL,
       credential_json TEXT NOT NULL,
       issued_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS sim_chain_loans (
+      loan_id TEXT PRIMARY KEY,
+      borrower TEXT NOT NULL,
+      amount REAL NOT NULL,
+      tenure INTEGER NOT NULL,
+      remaining_balance REAL NOT NULL,
+      total_repaid REAL NOT NULL DEFAULT 0,
+      status TEXT NOT NULL,
+      rejection_reason TEXT DEFAULT '',
+      created_at INTEGER NOT NULL,
+      updated_at INTEGER NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS sim_chain_events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      loan_id TEXT NOT NULL,
+      event_index INTEGER NOT NULL,
+      event_type TEXT NOT NULL,
+      data_hash TEXT NOT NULL,
+      timestamp INTEGER NOT NULL,
+      actor TEXT NOT NULL
     );
 
     CREATE INDEX IF NOT EXISTS idx_tx_member ON transaction_history(member_id);

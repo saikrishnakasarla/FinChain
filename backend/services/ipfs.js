@@ -3,7 +3,10 @@ const fs = require("fs");
 const path = require("path");
 const PDFDocument = require("pdfkit");
 
-const IPFS_DIR = path.resolve(__dirname, "../../ipfs_storage");
+const os = require("os");
+const IPFS_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "ipfs_storage")
+  : path.resolve(__dirname, "../../ipfs_storage");
 
 function ensureIpfsDir() {
   if (!fs.existsSync(IPFS_DIR)) {

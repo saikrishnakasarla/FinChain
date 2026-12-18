@@ -2,7 +2,10 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
-const KEYS_DIR = path.resolve(__dirname, "../.keys");
+const os = require("os");
+const KEYS_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), ".keys")
+  : path.resolve(__dirname, "../.keys");
 const PRIVATE_KEY_PATH = path.join(KEYS_DIR, "rsa_private.pem");
 const PUBLIC_KEY_PATH = path.join(KEYS_DIR, "rsa_public.pem");
 
