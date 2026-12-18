@@ -1,0 +1,85 @@
+{
+  "model_type": "RandomForestClassifier",
+  "dataset_rows": 339,
+  "train_rows": 271,
+  "test_rows": 68,
+  "accuracy": 0.8088,
+  "classes": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "features": [
+    "annual_income",
+    "employment_years",
+    "existing_emi",
+    "emi_to_income_ratio",
+    "loan_to_income_ratio",
+    "disposable_after_emi",
+    "cibil_score",
+    "past_defaults",
+    "debt_to_income_ratio",
+    "credit_utilization",
+    "avg_6m_balance",
+    "savings_rate_6m",
+    "bounced_cheques_6m",
+    "requested_amount",
+    "requested_tenure_months"
+  ],
+  "protected_attributes_excluded": [
+    "gender",
+    "age"
+  ],
+  "feature_importances": {
+    "disposable_after_emi": 0.191514,
+    "emi_to_income_ratio": 0.146239,
+    "loan_to_income_ratio": 0.119637,
+    "cibil_score": 0.098358,
+    "debt_to_income_ratio": 0.076959,
+    "employment_years": 0.058939,
+    "annual_income": 0.051879,
+    "avg_6m_balance": 0.047183,
+    "requested_amount": 0.042428,
+    "savings_rate_6m": 0.040645,
+    "credit_utilization": 0.040205,
+    "existing_emi": 0.038236,
+    "requested_tenure_months": 0.019023,
+    "past_defaults": 0.017388,
+    "bounced_cheques_6m": 0.011366
+  },
+  "classification_report": {
+    "High": {
+      "precision": 0.9487179487179487,
+      "recall": 0.8809523809523809,
+      "f1-score": 0.9135802469135802,
+      "support": 42.0
+    },
+    "Low": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1-score": 0.5714285714285714,
+      "support": 8.0
+    },
+    "Medium": {
+      "precision": 0.6086956521739131,
+      "recall": 0.7777777777777778,
+      "f1-score": 0.6829268292682927,
+      "support": 18.0
+    },
+    "accuracy": 0.8088235294117647,
+    "macro avg": {
+      "precision": 0.7413600891861761,
+      "recall": 0.7195767195767195,
+      "f1-score": 0.7226452158701481,
+      "support": 68.0
+    },
+    "weighted avg": {
+      "precision": 0.8255295429208473,
+      "recall": 0.8088235294117647,
+      "f1-score": 0.812271792185709,
+      "support": 68.0
+    }
+  },
+  "trained_at": "2026-12-18T08:23:06.750072+00:00",
+  "disclaimer": "HACKATHON DEMO \u2014 Model trained on synthetic data only. Protected attributes (gender, age) are strictly excluded."
+}
